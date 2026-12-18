@@ -58,7 +58,7 @@ module OmniAI
         @api_prefix.prepend("/")
       end
 
-      # @return [HTTP::Client]
+      # @return [HTTP::Client, HTTP::Session]
       def connection
         @connection ||= begin
           http = super

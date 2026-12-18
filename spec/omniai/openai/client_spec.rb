@@ -14,7 +14,8 @@ RSpec.describe OmniAI::OpenAI::Client do
   end
 
   describe "#connection" do
-    it { expect(client.connection).to be_a(HTTP::Client) }
+    # `HTTP.persistent` returns an `HTTP::Client` on http 5 and an `HTTP::Session` on http 6.
+    it { expect(client.connection).to respond_to(:request) }
   end
 
   describe "#chat" do
