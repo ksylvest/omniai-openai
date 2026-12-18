@@ -5,6 +5,11 @@ require:
   - rubocop-rake
   - rubocop-rspec
 
+# Example scripts intentionally define multiple tool classes in a single runnable file.
+Style/OneClassPerFile:
+  Exclude:
+    - "examples/**/*"
+
 RSpec/NestedGroups:
   Enabled: false
 

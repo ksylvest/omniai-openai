@@ -35,7 +35,7 @@ module OmniAI
           role = message.role
           direction = message.direction
           # Filter out thinking content - OpenAI doesn't accept it in input messages
-          parts = arrayify(message.content).reject { |part| part.is_a?(OmniAI::Chat::Thinking) }
+          parts = arrayify(message.content).grep_v(OmniAI::Chat::Thinking)
 
           return if parts.empty?
 
